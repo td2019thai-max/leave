@@ -3,67 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06C755">
 <title>ลางาน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<!-- ค่า LIFF_ID และ API_URL อยู่ในไฟล์ config.js -->
+<script src="config.js"></script>
 <style>
-  :root { --g:#06C755; --gd:#05a647; --bg:#f4f6f5; --card:#fff; --tx:#1d2420; --mut:#6b746f; --line:#e3e8e5; --red:#e53935; --amb:#f59e0b; }
-  * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Sukhumvit Set","Noto Sans Thai",Tahoma,sans-serif; background:var(--bg); color:var(--tx); font-size:16px; }
-  header { background:var(--g); color:#fff; padding:18px 18px 22px; }
-  header h1 { margin:0; font-size:20px; }
-  header p { margin:4px 0 0; opacity:.9; font-size:14px; }
-  main { padding:14px; max-width:560px; margin:0 auto; }
-  .card { background:var(--card); border-radius:14px; padding:16px; margin-bottom:12px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
-  .card h2 { margin:0 0 10px; font-size:16px; }
-  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-  .bal { border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
-  .bal .n { font-size:24px; font-weight:700; color:var(--g); }
-  .bal .n small { font-size:13px; color:var(--mut); font-weight:400; }
-  .bal .l { font-size:13px; color:var(--mut); }
-  .btn { display:block; width:100%; border:0; border-radius:12px; padding:14px; font-size:16px; font-weight:600; background:var(--g); color:#fff; cursor:pointer; font-family:inherit; }
-  .btn:active { background:var(--gd); }
-  .btn.sec { background:#fff; color:var(--tx); border:1px solid var(--line); }
-  .btn.red { background:var(--red); }
-  .btn[disabled] { opacity:.5; }
-  .row { display:flex; gap:10px; }
-  .row > * { flex:1; }
-  label { display:block; font-size:14px; color:var(--mut); margin:12px 0 6px; }
-  input, select, textarea { width:100%; padding:12px; border:1px solid var(--line); border-radius:10px; font-size:16px; font-family:inherit; background:#fff; color:var(--tx); }
-  textarea { min-height:80px; resize:vertical; }
-  .seg { display:flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
-  .seg button { flex:1; border:0; background:#fff; padding:11px 4px; font-size:15px; font-family:inherit; color:var(--tx); }
-  .seg button.on { background:var(--g); color:#fff; }
-  .item { border-top:1px solid var(--line); padding:12px 0; }
-  .item:first-of-type { border-top:0; }
-  .item .t { font-weight:600; }
-  .item .s { font-size:14px; color:var(--mut); margin-top:2px; }
-  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:20px; font-weight:600; margin-left:6px; vertical-align:middle; }
-  .b-pend { background:#fff4e0; color:#a86400; } .b-ok { background:#e6f8ee; color:#04893b; }
-  .b-no { background:#fdeaea; color:#c62828; } .b-can { background:#eee; color:#777; }
-  .hint { font-size:14px; color:var(--mut); margin-top:8px; }
-  .hint.warn { color:#a86400; } .hint.err { color:var(--red); }
-  .big { font-size:15px; background:#e6f8ee; color:#04893b; padding:10px 12px; border-radius:10px; margin-top:12px; }
-  .link { background:none; border:0; color:var(--g); font-size:14px; padding:6px 0; font-family:inherit; font-weight:600; }
-  .center { text-align:center; padding:40px 10px; color:var(--mut); }
-  .spin { width:34px; height:34px; border:4px solid #cfe9da; border-top-color:var(--g); border-radius:50%; animation:sp 1s linear infinite; margin:0 auto 12px; }
+  :root {
+    --g:#06C755; --g2:#04a94a; --g-soft:#e7f8ee; --bg:#f2f5f3; --card:#fff;
+    --tx:#17201b; --mut:#6f7a74; --line:#e6ebe8; --red:#e5484d; --red-soft:#fdecec;
+    --amb:#c47f00; --amb-soft:#fff5dc; --r:18px;
+  }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; background:var(--bg); }
+  body { font-family:"IBM Plex Sans Thai",-apple-system,"Sukhumvit Set",Tahoma,sans-serif; color:var(--tx); font-size:16px; line-height:1.45; }
+  .wrap { max-width:480px; margin:0 auto; min-height:100vh; position:relative; }
+
+  /* ---------- header ---------- */
+  .hero { position:relative; overflow:hidden; color:#fff; padding:22px 20px 70px;
+    background:linear-gradient(140deg,#09d35d 0%,#06C755 45%,#03a346 100%); }
+  .hero::before, .hero::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.09); }
+  .hero::before { width:220px; height:220px; right:-60px; top:-90px; }
+  .hero::after { width:140px; height:140px; right:60px; bottom:-80px; }
+  .hero .top { display:flex; align-items:center; gap:14px; position:relative; z-index:1; }
+  .avatar { width:54px; height:54px; border-radius:50%; border:3px solid rgba(255,255,255,.7); object-fit:cover; background:rgba(255,255,255,.25);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:22px; flex:none; }
+  .hero .hi { font-size:14px; opacity:.85; }
+  .hero h1 { margin:0; font-size:20px; font-weight:700; line-height:1.3; }
+  .chips { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
+  .chip { font-size:12px; background:rgba(255,255,255,.2); padding:2px 10px; border-radius:20px; }
+  .hero.small { padding:16px 20px 56px; }
+  .back { background:rgba(255,255,255,.18); border:0; color:#fff; font:inherit; font-size:14px; padding:6px 12px 6px 8px; border-radius:20px; margin-bottom:12px; position:relative; z-index:1; }
+
+  main { padding:0 16px 120px; margin-top:-48px; position:relative; z-index:2; }
+  .card { background:var(--card); border-radius:var(--r); padding:18px; margin-bottom:14px; box-shadow:0 1px 2px rgba(16,40,24,.04),0 6px 20px rgba(16,40,24,.06); }
+  .card h2 { margin:0 0 14px; font-size:16px; font-weight:600; display:flex; align-items:center; justify-content:space-between; }
+  .card h2 small { font-weight:400; color:var(--mut); font-size:13px; }
+
+  /* ---------- balance ---------- */
+  .bals { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .bal { border-radius:14px; padding:12px; background:var(--tint); position:relative; }
+  .bal .ic { width:30px; height:30px; border-radius:10px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; }
+  .bal .nm { font-size:13px; color:var(--mut); margin-top:8px; }
+  .bal .n { font-size:26px; font-weight:700; color:var(--c); line-height:1.1; }
+  .bal .n small { font-size:13px; font-weight:500; color:var(--mut); }
+  .bar { height:6px; border-radius:6px; background:rgba(0,0,0,.07); margin-top:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:6px; background:var(--c); }
+  .bal .pd { font-size:12px; color:var(--amb); margin-top:4px; }
+
+  /* ---------- buttons ---------- */
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; border:0; border-radius:14px; padding:15px; font:inherit; font-size:16px; font-weight:600;
+    background:var(--g); color:#fff; cursor:pointer; box-shadow:0 4px 14px rgba(6,199,85,.3); transition:transform .1s, background .15s; }
+  .btn:active { transform:scale(.98); background:var(--g2); }
+  .btn.sec { background:#fff; color:var(--tx); box-shadow:none; border:1px solid var(--line); }
+  .btn.red { background:#fff; color:var(--red); border:1px solid #f3c6c7; box-shadow:none; }
+  .btn[disabled] { opacity:.55; }
+  .row { display:flex; gap:10px; } .row > * { flex:1; }
+  .approve-btn { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:14px 16px; font:inherit; color:var(--tx); margin-bottom:14px; box-shadow:0 6px 20px rgba(16,40,24,.06); }
+  .approve-btn .ic { width:40px; height:40px; border-radius:12px; background:var(--amb-soft); display:flex; align-items:center; justify-content:center; font-size:20px; }
+  .approve-btn b { display:block; font-weight:600; }
+  .approve-btn span { font-size:13px; color:var(--mut); }
+  .approve-btn .cnt { margin-left:auto; min-width:28px; height:28px; padding:0 8px; border-radius:14px; background:var(--red); color:#fff; font-weight:700; font-size:14px; display:flex; align-items:center; justify-content:center; }
+  .approve-btn .cnt.zero { background:var(--line); color:var(--mut); }
+  .dock { position:fixed; left:0; right:0; bottom:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 70%, rgba(242,245,243,0)); z-index:5; }
+  .dock .in { max-width:448px; margin:0 auto; }
+
+  /* ---------- history ---------- */
+  .hist { display:flex; gap:12px; padding:12px 0; border-top:1px solid var(--line); }
+  .hist:first-of-type { border-top:0; padding-top:0; }
+  .hist .ic { width:40px; height:40px; border-radius:12px; background:var(--tint); display:flex; align-items:center; justify-content:center; font-size:18px; flex:none; }
+  .hist .body { flex:1; min-width:0; }
+  .hist .t { display:flex; align-items:center; gap:8px; font-weight:600; }
+  .hist .t .d { margin-left:auto; font-weight:500; font-size:13px; color:var(--mut); white-space:nowrap; }
+  .hist .s { font-size:14px; color:var(--mut); }
+  .hist .note { font-size:13px; background:var(--bg); border-radius:10px; padding:6px 10px; margin-top:6px; color:var(--tx); }
+  .pill { font-size:12px; padding:2px 9px; border-radius:20px; font-weight:600; white-space:nowrap; }
+  .p-pend { background:var(--amb-soft); color:var(--amb); } .p-ok { background:var(--g-soft); color:#04893b; }
+  .p-no { background:var(--red-soft); color:#c62828; } .p-can { background:#eef0ef; color:#8a918d; }
+  .acts { display:flex; gap:14px; margin-top:4px; }
+  .link { background:none; border:0; color:var(--g2); font:inherit; font-size:13px; padding:4px 0; font-weight:600; }
+  .link.r { color:var(--red); }
+  .empty { text-align:center; padding:18px 0 6px; color:var(--mut); font-size:14px; }
+  .empty div { font-size:36px; margin-bottom:4px; }
+
+  /* ---------- form ---------- */
+  label.l { display:block; font-size:14px; font-weight:600; margin:18px 0 8px; }
+  label.l:first-child { margin-top:0; }
+  input, textarea { width:100%; padding:13px 14px; border:1.5px solid var(--line); border-radius:12px; font:inherit; font-size:16px; background:#fff; color:var(--tx); outline:none; transition:border .15s; }
+  input:focus, textarea:focus { border-color:var(--g); }
+  textarea { min-height:84px; resize:vertical; }
+  .types { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .type { display:flex; align-items:center; gap:10px; padding:11px 12px; border:1.5px solid var(--line); border-radius:14px; background:#fff; font:inherit; color:var(--tx); text-align:left; }
+  .type .ic { width:32px; height:32px; border-radius:10px; background:var(--tint); display:flex; align-items:center; justify-content:center; flex:none; }
+  .type b { display:block; font-size:14px; font-weight:600; }
+  .type span { font-size:12px; color:var(--mut); }
+  .type.on { border-color:var(--c); background:var(--tint); box-shadow:0 0 0 1px var(--c) inset; }
+  .seg { display:flex; background:var(--bg); border-radius:12px; padding:4px; }
+  .seg button { flex:1; border:0; background:transparent; padding:10px 4px; font:inherit; font-size:15px; color:var(--mut); border-radius:9px; }
+  .seg button.on { background:#fff; color:var(--tx); font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.1); }
+  .dates { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .dates > div { min-width:0; }
+  input[type=date] { min-width:0; -webkit-appearance:none; appearance:none; min-height:50px; padding:12px 10px; }
+  .wrap { overflow-x:hidden; }
+  .dates .sub { font-size:12px; color:var(--mut); margin-bottom:4px; }
+  .file { display:flex; align-items:center; gap:10px; border:1.5px dashed #cbd5cf; border-radius:12px; padding:12px 14px; color:var(--mut); font-size:14px; background:#fafcfb; }
+  .file input { display:none; }
+  .file b { color:var(--g2); }
+  .sum { display:flex; align-items:center; gap:12px; border-radius:14px; padding:14px; margin-top:18px; }
+  .sum .big { font-size:28px; font-weight:700; line-height:1; }
+  .sum.ok { background:var(--g-soft); color:#04893b; } .sum.bad { background:var(--red-soft); color:#c62828; }
+  .hint { font-size:13px; color:var(--mut); margin-top:6px; }
+  .hint.warn { color:var(--amb); } .err { color:var(--red); font-size:14px; margin-top:10px; text-align:center; }
+
+  /* ---------- approve ---------- */
+  .req .who { display:flex; align-items:center; gap:12px; }
+  .req .who .avatar { width:44px; height:44px; font-size:18px; border:0; background:var(--g-soft); color:var(--g2); }
+  .req .who b { display:block; font-size:16px; }
+  .req .who span { font-size:13px; color:var(--mut); }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:6px 14px; margin:14px 0; font-size:14px; }
+  .kv dt { color:var(--mut); } .kv dd { margin:0; font-weight:500; }
+  .req.focus { box-shadow:0 0 0 2px var(--g), 0 6px 20px rgba(16,40,24,.08); }
+
+  /* ---------- misc ---------- */
+  .center { text-align:center; padding:80px 20px; color:var(--mut); }
+  .spin { width:36px; height:36px; border:4px solid #cfe9da; border-top-color:var(--g); border-radius:50%; animation:sp .9s linear infinite; margin:0 auto 14px; }
   @keyframes sp { to { transform:rotate(360deg); } }
-  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:#222; color:#fff; padding:10px 16px; border-radius:20px; font-size:14px; z-index:9; max-width:90%; }
-  .back { background:none; border:0; color:#fff; font-size:15px; padding:0 0 8px; font-family:inherit; }
+  .toast { position:fixed; left:50%; bottom:96px; transform:translateX(-50%); background:#1d2420; color:#fff; padding:11px 18px; border-radius:24px; font-size:14px; z-index:20; max-width:90%; box-shadow:0 6px 20px rgba(0,0,0,.2); }
+  .done { text-align:center; padding:28px 18px; }
+  .done .ok { width:76px; height:76px; border-radius:50%; background:var(--g-soft); color:var(--g); font-size:40px; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .fade { animation:fd .25s ease; } @keyframes fd { from { opacity:0; transform:translateY(6px); } }
 </style>
 </head>
 <body>
-<div id="app"><div class="center"><div class="spin"></div>กำลังโหลด…</div></div>
+<div class="wrap" id="app"><div class="center"><div class="spin"></div>กำลังโหลด…</div></div>
 
 <script>
-// ============ ตั้งค่า: แก้ 2 บรรทัดนี้ ============
-const LIFF_ID = '2013244964-RJ5x00me';
-const API_URL = 'https://script.google.com/macros/s/AKfycbxZNs7J8xRcnDtSwJqInbcT6cY82q_W69sDruIz3E0d2_oezXEfv0YhvSw_FwvGphMWKA/exec'; // ลงท้ายด้วย /exec
-// ===============================================
-
 const PERIODS = ['เต็มวัน', 'ครึ่งเช้า', 'ครึ่งบ่าย'];
 const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
-let ME = null;
+// สีและไอคอนของแต่ละประเภทการลา (ประเภทอื่นที่เพิ่มเองจะได้สีวนตามลำดับ)
+const STYLE = {
+  SICK:     { ic:'🤒', c:'#e5484d', tint:'#fdeeee' },
+  PERSONAL: { ic:'💼', c:'#d98200', tint:'#fff4de' },
+  VACATION: { ic:'🏖️', c:'#0a8fd6', tint:'#e6f4fc' },
+  UNPAID:   { ic:'📄', c:'#6f7a74', tint:'#eef1ef' },
+};
+const EXTRA = [{ ic:'🗓️', c:'#7c4dff', tint:'#f1ecff' }, { ic:'👶', c:'#d63384', tint:'#fcebf3' }, { ic:'🎓', c:'#0d9488', tint:'#e3f6f4' }];
+let ME = null, PROFILE = null;
 const app = document.getElementById('app');
+
+function sty(code) {
+  if (STYLE[code]) return STYLE[code];
+  const i = (ME ? ME.balances.findIndex(b => b.code === code) : 0);
+  return EXTRA[Math.max(0, i) % EXTRA.length];
+}
+function styByName(name) { const b = ME && ME.balances.find(b => b.name === name); return sty(b ? b.code : ''); }
+function vars(s) { return `--c:${s.c};--tint:${s.tint}`; }
 
 // ---------- DOM helper (ข้อความทุกอย่างใส่ด้วย textContent) ----------
 function h(tag, attrs, ...kids) {
@@ -79,23 +176,30 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 function render(...nodes) { app.replaceChildren(...nodes); window.scrollTo(0, 0); }
-function toast(msg) {
-  const t = h('div', { class: 'toast' }, msg); document.body.append(t);
-  setTimeout(() => t.remove(), 3000);
-}
+function toast(msg) { const t = h('div', { class: 'toast fade' }, msg); document.body.append(t); setTimeout(() => t.remove(), 3000); }
 function loading(msg) { render(h('div', { class: 'center' }, h('div', { class: 'spin' }), msg || 'กำลังโหลด…')); }
-function thDate(s) { const p = String(s).split('-').map(Number); return p.length === 3 ? `${p[2]} ${TH_M[p[1]-1]} ${p[0]+543}` : s; }
+function thDate(s) { const p = String(s).split('-').map(Number); return p.length === 3 ? `${p[2]} ${TH_M[p[1]-1]} ${String(p[0]+543).slice(-2)}` : s; }
 function range(r) {
-  if (r.start === r.end) return thDate(r.start) + (r.period && r.period !== PERIODS[0] ? ` (${r.period})` : '');
+  if (r.start === r.end) return thDate(r.start) + (r.period && r.period !== PERIODS[0] ? ` · ${r.period}` : '');
   return `${thDate(r.start)} – ${thDate(r.end)}`;
 }
-function badge(st) {
-  const c = { 'รออนุมัติ': 'b-pend', 'อนุมัติ': 'b-ok', 'ไม่อนุมัติ': 'b-no', 'ยกเลิก': 'b-can' }[st] || 'b-can';
-  return h('span', { class: 'badge ' + c }, st);
+function pill(st) {
+  const c = { 'รออนุมัติ': 'p-pend', 'อนุมัติ': 'p-ok', 'ไม่อนุมัติ': 'p-no', 'ยกเลิก': 'p-can' }[st] || 'p-can';
+  return h('span', { class: 'pill ' + c }, st);
 }
 function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-function header(title, sub, backFn) {
-  return h('header', null, backFn ? h('button', { class: 'back', onclick: backFn }, '‹ กลับ') : null, h('h1', null, title), sub ? h('p', null, sub) : null);
+function initial(name) { return (String(name || '?').replace(/^(นาย|นางสาว|นาง|น\.ส\.)\s*/, '').trim()[0]) || '?'; }
+function avatar(name, url) {
+  if (url) return h('img', { class: 'avatar', src: url, alt: '' });
+  return h('div', { class: 'avatar' }, initial(name));
+}
+function hero({ title, hi, chips, back, big }) {
+  return h('header', { class: 'hero' + (big ? '' : ' small') },
+    back ? h('button', { class: 'back', onclick: back }, '‹ กลับ') : null,
+    h('div', { class: 'top' },
+      big ? avatar(title, PROFILE && PROFILE.pictureUrl) : null,
+      h('div', null, hi ? h('div', { class: 'hi' }, hi) : null, h('h1', null, title),
+        chips && chips.length ? h('div', { class: 'chips' }, chips.map(c => h('span', { class: 'chip' }, c))) : null)));
 }
 
 // ---------- API ----------
@@ -116,7 +220,7 @@ async function api(action, data) {
   return j;
 }
 
-// ---------- นับวันลา (ฝั่งหน้าจอ ใช้แสดงผลก่อนส่ง; เซิร์ฟเวอร์คำนวณซ้ำอีกครั้ง) ----------
+// ---------- นับวันลา (แสดงผลก่อนส่ง; เซิร์ฟเวอร์คำนวณซ้ำอีกครั้ง) ----------
 function countDays(start, end, period) {
   if (!start || !end || end < start) return 0;
   const hol = new Set(ME.holidays || []);
@@ -157,56 +261,67 @@ function readFile(file) {
   });
 }
 
-// ---------- หน้าลงทะเบียน ----------
+// ---------- ลงทะเบียน ----------
 function showRegister() {
   const code = h('input', { placeholder: 'เช่น E002', autocapitalize: 'characters' });
-  const ver = h('input', { placeholder: 'รหัส 6 หลักที่ได้จาก HR', inputmode: 'numeric' });
-  const msg = h('div', { class: 'hint err' });
+  const ver = h('input', { placeholder: 'รหัส 6 หลักจาก HR', inputmode: 'numeric', maxlength: '6' });
+  const msg = h('div', { class: 'err' });
   const btn = h('button', { class: 'btn', onclick: async () => {
     btn.disabled = true; msg.textContent = '';
-    try { await api('register', { empCode: code.value, verifyCode: ver.value }); toast('ลงทะเบียนสำเร็จ'); await boot(); }
+    try { await api('register', { empCode: code.value, verifyCode: ver.value }); toast('ลงทะเบียนสำเร็จ 🎉'); await boot(); }
     catch (e) { msg.textContent = e.message; btn.disabled = false; }
   } }, 'ลงทะเบียน');
   render(
-    header('ลงทะเบียนครั้งแรก', 'ผูกบัญชีไลน์กับรหัสพนักงาน (ทำครั้งเดียว)'),
-    h('main', null, h('div', { class: 'card' },
-      h('label', null, 'รหัสพนักงาน'), code,
-      h('label', null, 'รหัสยืนยัน'), ver,
-      h('div', { style: 'height:16px' }), btn, msg,
-      h('p', { class: 'hint' }, 'ยังไม่มีรหัสยืนยัน? ติดต่อ HR'))));
+    hero({ hi: 'ยินดีต้อนรับ', title: PROFILE ? PROFILE.displayName : 'ลงทะเบียนครั้งแรก', chips: ['ผูกบัญชีไลน์กับรหัสพนักงาน · ทำครั้งเดียว'], big: true }),
+    h('main', { class: 'fade' }, h('div', { class: 'card' },
+      h('label', { class: 'l' }, 'รหัสพนักงาน'), code,
+      h('label', { class: 'l' }, 'รหัสยืนยัน'), ver,
+      h('div', { style: 'height:20px' }), btn, msg,
+      h('p', { class: 'hint', style: 'text-align:center;margin-top:14px' }, 'ยังไม่มีรหัสยืนยัน? ติดต่อ HR'))));
 }
 
 // ---------- หน้าแรก ----------
 function showHome() {
   const e = ME.emp;
-  const bals = ME.balances.map(b => h('div', { class: 'bal' },
-    h('div', { class: 'l' }, b.name),
-    b.quota > 0
-      ? h('div', { class: 'n' }, String(b.left), h('small', null, ` / ${b.quota} วัน`))
-      : h('div', { class: 'n' }, String(b.used), h('small', null, ' วันที่ใช้')),
-    b.pending > 0 ? h('div', { class: 'l' }, `รออนุมัติ ${b.pending} วัน`) : null));
+  const bals = ME.balances.map(b => {
+    const s = sty(b.code);
+    const limited = b.quota > 0;
+    const pct = limited ? Math.max(0, Math.min(100, (b.left / b.quota) * 100)) : 0;
+    return h('div', { class: 'bal', style: vars(s) },
+      h('div', { class: 'ic' }, s.ic),
+      h('div', { class: 'nm' }, b.name),
+      limited ? h('div', { class: 'n' }, String(b.left), h('small', null, ` / ${b.quota} วัน`))
+              : h('div', { class: 'n' }, String(b.used), h('small', null, ' วันที่ใช้')),
+      limited ? h('div', { class: 'bar' }, h('i', { style: `width:${pct}%` })) : null,
+      b.pending > 0 ? h('div', { class: 'pd' }, `⏳ รออนุมัติ ${b.pending} วัน`) : null);
+  });
 
   const reqs = ME.requests.length ? ME.requests.map(r => {
+    const s = styByName(r.type);
     const canCancel = r.status === 'รออนุมัติ' || (r.status === 'อนุมัติ' && r.start > todayStr());
-    return h('div', { class: 'item' },
-      h('div', { class: 't' }, `${r.type} · ${r.days} วัน`, badge(r.status)),
-      h('div', { class: 's' }, range(r)),
-      r.reason ? h('div', { class: 's' }, r.reason) : null,
-      r.note ? h('div', { class: 's' }, `หมายเหตุจาก${r.approver ? ' ' + r.approver : 'ผู้อนุมัติ'}: ${r.note}`) : null,
-      r.certMissing && r.status !== 'ยกเลิก' && r.status !== 'ไม่อนุมัติ'
-        ? h('div', { class: 'hint warn' }, '⚠️ ยังไม่ได้แนบใบรับรองแพทย์ ', h('button', { class: 'link', onclick: () => attachCert(r) }, 'แนบตอนนี้')) : null,
-      canCancel ? h('button', { class: 'link', style: 'color:#c62828', onclick: () => cancelReq(r) }, 'ยกเลิกใบลานี้') : null);
-  }) : [h('p', { class: 'hint' }, 'ยังไม่มีประวัติการลา')];
+    const needCert = r.certMissing && r.status !== 'ยกเลิก' && r.status !== 'ไม่อนุมัติ';
+    return h('div', { class: 'hist' },
+      h('div', { class: 'ic', style: vars(s) }, s.ic),
+      h('div', { class: 'body' },
+        h('div', { class: 't' }, r.type, pill(r.status), h('span', { class: 'd' }, `${r.days} วัน`)),
+        h('div', { class: 's' }, range(r) + (r.reason ? ` · ${r.reason}` : '')),
+        r.note ? h('div', { class: 'note' }, `💬 ${r.approver || 'ผู้อนุมัติ'}: ${r.note}`) : null,
+        needCert ? h('div', { class: 'hint warn' }, '⚠️ ยังไม่ได้แนบใบรับรองแพทย์') : null,
+        (needCert || canCancel) ? h('div', { class: 'acts' },
+          needCert ? h('button', { class: 'link', onclick: () => attachCert(r) }, '📎 แนบใบรับรองแพทย์') : null,
+          canCancel ? h('button', { class: 'link r', onclick: () => cancelReq(r) }, 'ยกเลิกใบลา') : null) : null));
+  }) : [h('div', { class: 'empty' }, h('div', null, '🌿'), 'ยังไม่มีประวัติการลา')];
 
   render(
-    header(`สวัสดี ${e.name}`, [ME.company, e.dept].filter(Boolean).join(' · ')),
-    h('main', null,
-      h('div', { class: 'card' }, h('h2', null, `วันลาคงเหลือ ปี ${ME.year + 543}`), h('div', { class: 'grid' }, bals)),
-      h('button', { class: 'btn', onclick: showForm }, '+ ยื่นใบลา'),
-      e.approver ? h('div', { style: 'height:10px' }) : null,
-      e.approver ? h('button', { class: 'btn sec', onclick: () => showApprove() }, `รออนุมัติจากฉัน (${ME.pendingCount})`) : null,
-      h('div', { style: 'height:12px' }),
-      h('div', { class: 'card' }, h('h2', null, 'ประวัติการลาของฉัน'), reqs)));
+    hero({ hi: 'สวัสดี 👋', title: e.name, chips: [e.dept, ME.company].filter(Boolean), big: true }),
+    h('main', { class: 'fade' },
+      h('div', { class: 'card' }, h('h2', null, 'วันลาคงเหลือ', h('small', null, `ปี ${ME.year + 543}`)), h('div', { class: 'bals' }, bals)),
+      e.approver ? h('button', { class: 'approve-btn', onclick: () => showApprove() },
+        h('div', { class: 'ic' }, '✅'),
+        h('div', null, h('b', null, 'รออนุมัติจากฉัน'), h('span', null, 'ใบลาของทีมที่รอคุณตัดสิน')),
+        h('div', { class: 'cnt' + (ME.pendingCount ? '' : ' zero') }, String(ME.pendingCount))) : null,
+      h('div', { class: 'card' }, h('h2', null, 'ประวัติการลา', ME.requests.length ? h('small', null, `${ME.requests.length} รายการ`) : null), reqs)),
+    h('div', { class: 'dock' }, h('div', { class: 'in' }, h('button', { class: 'btn', onclick: showForm }, '＋ ยื่นใบลา'))));
 }
 
 async function cancelReq(r) {
@@ -233,70 +348,87 @@ function attachCert(r) {
 function showForm() {
   let period = PERIODS[0];
   const types = ME.balances;
-  const sel = h('select', null, types.map(t => h('option', { value: t.code }, t.name)));
+  let type = types[0] && types[0].code;
+
+  const typeBtns = types.map(t => {
+    const s = sty(t.code);
+    return h('button', { type: 'button', class: 'type', style: vars(s), 'data-code': t.code, onclick: () => { type = t.code; update(); } },
+      h('div', { class: 'ic' }, s.ic),
+      h('div', null, h('b', null, t.name), h('span', null, t.quota > 0 ? `เหลือ ${t.left} วัน` : 'ไม่จำกัด')));
+  });
   const start = h('input', { type: 'date', value: todayStr() });
   const end = h('input', { type: 'date', value: todayStr() });
-  const endWrap = h('div', null, h('label', null, 'ถึงวันที่'), end);
+  const startLbl = h('div', { class: 'sub' }, 'ตั้งแต่');
+  const endWrap = h('div', null, h('div', { class: 'sub' }, 'ถึง'), end);
   const reason = h('textarea', { placeholder: 'เช่น ไม่สบาย มีไข้ / ธุระส่วนตัว', maxlength: '500' });
   const file = h('input', { type: 'file', accept: 'image/*,application/pdf' });
-  const certWrap = h('div', null, h('label', null, 'ใบรับรองแพทย์'), file, h('div', { class: 'hint' }));
-  const sum = h('div', { class: 'big' });
-  const msg = h('div', { class: 'hint err' });
-  const segBtns = PERIODS.map(p => h('button', { type: 'button', class: p === period ? 'on' : '', onclick: () => {
-    period = p; segBtns.forEach(b => b.classList.toggle('on', b.textContent === p)); update();
-  } }, p));
+  const fileName = h('span', null, h('b', null, 'แตะเพื่อเลือกไฟล์'), ' · รูปถ่ายหรือ PDF');
+  file.addEventListener('change', () => { fileName.replaceChildren(file.files[0] ? '📎 ' + file.files[0].name : h('b', null, 'แตะเพื่อเลือกไฟล์')); });
+  const certHint = h('div', { class: 'hint' });
+  const certWrap = h('div', null, h('label', { class: 'l' }, 'ใบรับรองแพทย์'), h('label', { class: 'file' }, '📷', fileName, file), certHint);
+  const sumN = h('div', { class: 'big' });
+  const sumT = h('div');
+  const sum = h('div', { class: 'sum' }, sumN, sumT);
+  const msg = h('div', { class: 'err' });
+  const segBtns = PERIODS.map(p => h('button', { type: 'button', onclick: () => { period = p; update(); } }, p));
 
   function update() {
-    const t = types.find(x => x.code === sel.value);
+    const t = types.find(x => x.code === type);
+    typeBtns.forEach(b => b.classList.toggle('on', b.dataset.code === type));
+    segBtns.forEach(b => b.classList.toggle('on', b.textContent === period));
     endWrap.style.display = period === PERIODS[0] ? '' : 'none';
+    startLbl.textContent = period === PERIODS[0] ? 'ตั้งแต่' : 'วันที่';
     if (end.value < start.value) end.value = start.value;
     const n = countDays(start.value, period === PERIODS[0] ? end.value : start.value, period);
     const left = t.quota > 0 ? t.left : null;
-    sum.textContent = n > 0 ? `ลา ${n} วันทำงาน` + (left != null ? ` · คงเหลือหลังลา ${Math.round((left - n) * 10) / 10} วัน` : '') : 'ช่วงที่เลือกเป็นวันหยุด';
-    sum.style.background = n > 0 && (left == null || n <= left) ? '#e6f8ee' : '#fdeaea';
-    sum.style.color = n > 0 && (left == null || n <= left) ? '#04893b' : '#c62828';
+    const ok = n > 0 && (left == null || n <= left);
+    sum.className = 'sum ' + (ok ? 'ok' : 'bad');
+    sumN.textContent = String(n);
+    sumT.replaceChildren(h('b', null, 'วันทำงาน'), h('br'),
+      n <= 0 ? 'ช่วงที่เลือกเป็นวันหยุด' : left == null ? 'ไม่หักสิทธิ์' : n > left ? `เกินสิทธิ์ (เหลือ ${left} วัน)` : `เหลือ ${Math.round((left - n) * 10) / 10} วันหลังลา`);
     certWrap.style.display = t.certDays > 0 ? '' : 'none';
-    certWrap.lastChild.textContent = t.certDays > 0 && n >= t.certDays
-      ? `ลาตั้งแต่ ${t.certDays} วันขึ้นไปต้องมีใบรับรองแพทย์ ถ้ายังไม่มีส่งทีหลังได้จากหน้าประวัติ`
-      : 'ไม่บังคับ';
-    certWrap.lastChild.className = 'hint' + (t.certDays > 0 && n >= t.certDays ? ' warn' : '');
+    const need = t.certDays > 0 && n >= t.certDays;
+    certHint.textContent = need ? `ลา ${t.certDays} วันขึ้นไปต้องมีใบรับรองแพทย์ ยังไม่มีส่งทีหลังได้` : 'ไม่บังคับ';
+    certHint.className = 'hint' + (need ? ' warn' : '');
   }
-  [sel, start, end].forEach(x => x.addEventListener('change', update));
+  [start, end].forEach(x => x.addEventListener('change', update));
 
   const btn = h('button', { class: 'btn', onclick: async () => {
     msg.textContent = ''; btn.disabled = true;
     try {
       const cert = await readFile(file.files[0]);
       btn.textContent = 'กำลังส่ง…';
-      const r = await api('submit', { type: sel.value, start: start.value, end: period === PERIODS[0] ? end.value : start.value, period, reason: reason.value, cert });
+      const r = await api('submit', { type, start: start.value, end: period === PERIODS[0] ? end.value : start.value, period, reason: reason.value, cert });
       showDone(r);
     } catch (e) { msg.textContent = e.message; btn.disabled = false; btn.textContent = 'ส่งใบลา'; }
   } }, 'ส่งใบลา');
 
   render(
-    header('ยื่นใบลา', null, showHome),
-    h('main', null, h('div', { class: 'card' },
-      h('label', null, 'ประเภทการลา'), sel,
-      h('label', null, 'ช่วงเวลา'), h('div', { class: 'seg' }, segBtns),
-      h('label', null, period === PERIODS[0] ? 'ตั้งแต่วันที่' : 'วันที่'), start,
-      endWrap,
-      h('label', null, 'เหตุผล'), reason,
-      certWrap, sum,
-      h('div', { style: 'height:14px' }), btn, msg)));
+    hero({ title: 'ยื่นใบลา', back: showHome }),
+    h('main', { class: 'fade' }, h('div', { class: 'card' },
+      h('label', { class: 'l' }, 'ประเภทการลา'), h('div', { class: 'types' }, typeBtns),
+      h('label', { class: 'l' }, 'ช่วงเวลา'), h('div', { class: 'seg' }, segBtns),
+      h('label', { class: 'l' }, 'วันที่ลา'), h('div', { class: 'dates' }, h('div', null, startLbl, start), endWrap),
+      sum,
+      h('label', { class: 'l' }, 'เหตุผล'), reason,
+      certWrap),
+      msg),
+    h('div', { class: 'dock' }, h('div', { class: 'in' }, btn)));
   update();
 }
 
 function showDone(r) {
   render(
-    header('ส่งใบลาแล้ว'),
-    h('main', null, h('div', { class: 'card', style: 'text-align:center' },
-      h('div', { style: 'font-size:48px' }, '✅'),
-      h('h2', null, `เลขที่ ${r.id}`),
-      h('p', { class: 'hint' }, r.notified ? 'แจ้งหัวหน้าทางไลน์แล้ว จะได้รับข้อความเมื่อมีการอนุมัติ' : 'บันทึกแล้ว (ยังไม่มีหัวหน้าที่ลงทะเบียนไลน์ กรุณาแจ้ง HR)'),
-      h('div', { style: 'height:12px' }),
+    hero({ title: 'ส่งใบลาแล้ว' }),
+    h('main', { class: 'fade' }, h('div', { class: 'card done' },
+      h('div', { class: 'ok' }, '✓'),
+      h('h2', { style: 'justify-content:center;margin-bottom:4px' }, 'ส่งเรียบร้อย'),
+      h('div', { class: 'hint' }, `เลขที่ ${r.id} · ${r.days} วัน`),
+      h('p', { style: 'color:var(--mut);font-size:14px;margin:14px 0 20px' },
+        r.notified ? 'แจ้งผู้อนุมัติทางไลน์แล้ว คุณจะได้รับข้อความเมื่อมีผล' : 'บันทึกแล้ว แต่ยังไม่มีผู้อนุมัติที่ลงทะเบียนไลน์ กรุณาแจ้ง HR'),
       h('button', { class: 'btn', onclick: () => liff.isInClient() ? liff.closeWindow() : boot() }, 'ปิด'),
-      h('div', { style: 'height:8px' }),
-      h('button', { class: 'btn sec', onclick: boot }, 'กลับหน้าแรก'))));
+      h('div', { style: 'height:10px' }),
+      h('button', { class: 'btn sec', onclick: () => boot() }, 'กลับหน้าแรก'))));
 }
 
 // ---------- หน้าอนุมัติ (หัวหน้า / HR) ----------
@@ -307,22 +439,31 @@ async function showApprove(focusId) {
   if (focusId) list.sort((a, b) => (b.id === focusId) - (a.id === focusId));
 
   const cards = list.map(r => {
-    const note = h('input', { placeholder: 'หมายเหตุ (ไม่บังคับ)' });
+    const s = styByName(r.type);
+    const note = h('input', { placeholder: 'หมายเหตุถึงพนักงาน (ไม่บังคับ)' });
+    const card = h('div', { class: 'card req' + (r.id === focusId ? ' focus' : '') });
     const act = async (decision) => {
       if (decision === 'reject' && !confirm(`ไม่อนุมัติใบลาของ ${r.name}?`)) return;
       card.querySelectorAll('button').forEach(b => b.disabled = true);
-      try { await api('decide', { id: r.id, decision, note: note.value }); toast(decision === 'approve' ? 'อนุมัติแล้ว' : 'ไม่อนุมัติแล้ว'); card.remove(); if (!document.querySelector('.req')) showApprove(); }
-      catch (e) { toast(e.message); card.querySelectorAll('button').forEach(b => b.disabled = false); }
+      try {
+        await api('decide', { id: r.id, decision, note: note.value });
+        toast(decision === 'approve' ? 'อนุมัติแล้ว ✅' : 'ไม่อนุมัติแล้ว');
+        card.remove();
+        if (!document.querySelector('.req')) showApprove();
+      } catch (e) { toast(e.message); card.querySelectorAll('button').forEach(b => b.disabled = false); }
     };
-    const card = h('div', { class: 'card req', style: r.id === focusId ? 'outline:2px solid var(--g)' : '' },
-      h('div', { class: 't', style: 'font-weight:700' }, r.name),
-      h('div', { class: 's', style: 'margin:4px 0;color:var(--mut);font-size:14px' }, `${r.type} · ${r.days} วัน · ${range(r)}`),
-      r.reason ? h('div', null, r.reason) : null,
-      h('div', { class: 'hint' }, r.quota > 0 ? `ใช้ไปแล้ว ${r.usedBefore} / ${r.quota} วัน (ปีนี้)` : `ใช้ไปแล้ว ${r.usedBefore} วัน (ปีนี้)`),
-      r.hasCert ? h('div', { class: 'hint' }, '📎 แนบใบรับรองแพทย์แล้ว (ดูได้ใน Google Drive ของ HR)') : null,
-      r.certMissing ? h('div', { class: 'hint warn' }, '⚠️ ยังไม่ได้แนบใบรับรองแพทย์') : null,
-      h('div', { class: 'hint' }, `ยื่นเมื่อ ${r.createdAt} · ${r.id}`),
-      h('div', { style: 'height:10px' }), note, h('div', { style: 'height:10px' }),
+    card.append(
+      h('div', { class: 'who' }, avatar(r.name),
+        h('div', { style: 'flex:1' }, h('b', null, r.name), h('span', null, `ยื่นเมื่อ ${r.createdAt}`)),
+        h('span', { class: 'pill', style: `background:${s.tint};color:${s.c}` }, `${s.ic} ${r.type}`)),
+      h('dl', { class: 'kv' },
+        h('dt', null, 'วันที่'), h('dd', null, range(r)),
+        h('dt', null, 'จำนวน'), h('dd', null, `${r.days} วัน`),
+        h('dt', null, 'เหตุผล'), h('dd', null, r.reason || '-'),
+        h('dt', null, 'ใช้ไปแล้ว'), h('dd', null, r.quota > 0 ? `${r.usedBefore} / ${r.quota} วัน (ปีนี้)` : `${r.usedBefore} วัน (ปีนี้)`),
+        r.hasCert ? h('dt', null, 'เอกสาร') : null, r.hasCert ? h('dd', null, '📎 แนบใบรับรองแพทย์แล้ว') : null,
+        r.certMissing ? h('dt', null, 'เอกสาร') : null, r.certMissing ? h('dd', { style: 'color:var(--amb)' }, '⚠️ ยังไม่แนบใบรับรองแพทย์') : null),
+      note, h('div', { style: 'height:12px' }),
       h('div', { class: 'row' },
         h('button', { class: 'btn red', onclick: () => act('reject') }, 'ไม่อนุมัติ'),
         h('button', { class: 'btn', onclick: () => act('approve') }, 'อนุมัติ')));
@@ -330,8 +471,8 @@ async function showApprove(focusId) {
   });
 
   render(
-    header('รออนุมัติ', `${list.length} รายการ`, () => boot()),
-    h('main', null, cards.length ? cards : h('div', { class: 'card center' }, '🎉 ไม่มีใบลาที่รออนุมัติ')));
+    hero({ title: 'รออนุมัติ', chips: [`${list.length} รายการ`], back: () => boot() }),
+    h('main', { class: 'fade' }, cards.length ? cards : h('div', { class: 'card empty', style: 'padding:36px 18px' }, h('div', null, '🎉'), 'ไม่มีใบลาที่รออนุมัติ')));
 }
 
 // ---------- เริ่มต้น ----------
@@ -343,14 +484,16 @@ async function boot(view, id) {
     if (view === 'approve' && ME.emp.approver) return showApprove(id);
     showHome();
   } catch (e) {
-    render(h('div', { class: 'center' }, h('p', null, e.message), h('button', { class: 'btn', onclick: () => location.reload() }, 'ลองใหม่')));
+    render(h('div', { class: 'center' }, h('p', null, e.message), h('button', { class: 'btn', style: 'max-width:200px;margin:0 auto', onclick: () => location.reload() }, 'ลองใหม่')));
   }
 }
 
 (async () => {
   try {
+    if (typeof LIFF_ID === 'undefined' || typeof API_URL === 'undefined') throw new Error('ไม่พบไฟล์ config.js');
     await liff.init({ liffId: LIFF_ID });
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    try { PROFILE = await liff.getProfile(); } catch (_) {}
     const q = new URLSearchParams(location.search);
     boot(q.get('view'), q.get('id'));
   } catch (e) {
